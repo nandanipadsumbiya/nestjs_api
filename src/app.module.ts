@@ -1,15 +1,11 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { Admin } from './entities/admin.entity';
-import { Student } from './entities/student.entity';
-import { Course } from './entities/course.entity';
-import { Enrollment } from './entities/enrollment.entity';
-
 import { AdminModule } from './admin/admin.module';
 import { StudentModule } from './student/student.module';
 import { CourseModule } from './course/course.module';
 import { EnrollmentModule } from './enrollment/enrollment.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -20,14 +16,7 @@ import { EnrollmentModule } from './enrollment/enrollment.module';
       username: 'root',
       password: 'NP5337@np',
       database: 'college',
-
-      entities: [
-        Admin,
-        Student,
-        Course,
-        Enrollment,
-      ],
-
+      autoLoadEntities: true,
       synchronize: true,
     }),
 
@@ -35,6 +24,7 @@ import { EnrollmentModule } from './enrollment/enrollment.module';
     StudentModule,
     CourseModule,
     EnrollmentModule,
+    AuthModule,
   ],
 })
 export class AppModule {}

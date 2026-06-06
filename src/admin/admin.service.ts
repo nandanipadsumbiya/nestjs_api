@@ -15,7 +15,7 @@ export class AdminService {
     private adminRepo: Repository<Admin>,
   ) {}
 
-  async login(
+  async validateAdmin(
     email: string,
     password: string,
   ) {
@@ -29,13 +29,10 @@ export class AdminService {
       admin.password !== password
     ) {
       throw new UnauthorizedException(
-        'Invalid credentials',
+        'Invalid Credentials',
       );
     }
 
-    return {
-      message: 'Login successful',
-      admin,
-    };
+    return admin;
   }
 }
