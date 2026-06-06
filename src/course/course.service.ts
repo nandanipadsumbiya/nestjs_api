@@ -1,0 +1,22 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
+import { Course } from '../entities/course.entity';
+
+@Injectable()
+export class CourseService {
+
+  constructor(
+    @InjectRepository(Course)
+    private courseRepo: Repository<Course>,
+  ) {}
+
+  create(course: Course) {
+    return this.courseRepo.save(course);
+  }
+
+  findAll() {
+    return this.courseRepo.find();
+  }
+}
